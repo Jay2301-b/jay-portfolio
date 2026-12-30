@@ -65,7 +65,9 @@ function initializeScrollButton() {
   });
 }
 
-// EMAIL CONTACT FORM - Using Formspree (15s timeout, clear errors)
+// EMAIL CONTACT FORM - Using Web3Forms (fast AWS delivery, guaranteed target inbox)
+const WEB3FORMS_ACCESS_KEY = 'f8a87d1f-c293-49f2-b595-16c2529d29d1';
+
 function initializeEmailForm() {
   const emailBtn = document.getElementById('emailBtn');
   const contactForm = document.getElementById('contactForm');
@@ -79,6 +81,7 @@ function initializeEmailForm() {
     const name = contactForm.querySelector('input[name="name"]').value.trim();
     const email = contactForm.querySelector('input[name="email"]').value.trim();
     const message = contactForm.querySelector('textarea[name="message"]').value.trim();
+    const botcheck = contactForm.querySelector('input[name="botcheck"]');
 
     if (!name || !email || !message) {
       formMsg.textContent = 'Please fill out all fields.';
@@ -93,22 +96,32 @@ function initializeEmailForm() {
       return;
     }
 
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      formMsg.textContent = 'Web3Forms access key is not set yet. Add your key in script.js to enable email sending.';
+      formMsg.style.color = '#d32f2f';
+      return;
+    }
+
     emailBtn.disabled = true;
     formMsg.textContent = 'Sending email...';
     formMsg.style.color = '#1e90ff';
 
-    // Using Formspree (reliable & fast). Ensure mbjqloqd forwards to buddhbhattijay2301@gmail.com in your Formspree dashboard.
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     const formData = new FormData();
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY);
     formData.append('name', name);
     formData.append('email', email);
+    formData.append('replyto', email);
     formData.append('message', message);
-    formData.append('_subject', `New portfolio message from ${name}`);
-    formData.append('_replyto', email);
+    formData.append('subject', `New portfolio message from ${name}`);
+    formData.append('from_name', "Jay's Portfolio");
+    if (botcheck && botcheck.checked) {
+      formData.append('botcheck', 'true');
+    }
 
-    fetch('https://formspree.io/f/mbjqloqd', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Accept': 'application/json'
@@ -119,9 +132,8 @@ function initializeEmailForm() {
       .then(async (response) => {
         clearTimeout(timeoutId);
         const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          const msg = data.errors?.map(err => err.message).join(', ') || data.error || 'Failed to send email.';
-          throw new Error(msg);
+        if (!response.ok || data.success === false) {
+          throw new Error(data.message || 'Failed to send email.');
         }
 
         formMsg.textContent = 'Email sent successfully! Jay will get back to you soon.';
