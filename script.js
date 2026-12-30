@@ -1,35 +1,53 @@
 // Initialize page
 document.addEventListener('DOMContentLoaded', () => {
-  document.body.classList.add('page-loaded');
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
   initializeMenu();
   initializeScrollButton();
   initializeEmailForm();
+  initializeThemeToggle();
+  initializeChatbot();
 });
 
+// MOBILE MENU
 function initializeMenu() {
   const hamburger = document.getElementById('hamb');
   const menu = document.getElementById('menu');
 
   if (!hamburger || !menu) return;
 
+  const setMenuOpen = (isOpen) => {
+    hamburger.classList.toggle('active', isOpen);
+    menu.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  };
+
   hamburger.addEventListener('click', (e) => {
     e.stopPropagation();
-    hamburger.classList.toggle('active');
-    menu.classList.toggle('active');
+    setMenuOpen(!menu.classList.contains('active'));
   });
 
   document.querySelectorAll('.nav-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      menu.classList.remove('active');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
   });
 
   document.addEventListener('click', (e) => {
     if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
-      hamburger.classList.remove('active');
-      menu.classList.remove('active');
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setMenuOpen(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      setMenuOpen(false);
     }
   });
 }
@@ -37,244 +55,259 @@ function initializeMenu() {
 // SCROLL DOWN BUTTON
 function initializeScrollButton() {
   const scrollDown = document.getElementById('scrollDown');
-  
-  if (scrollDown) {
-    scrollDown.addEventListener('click', () => {
-      const aboutSection = document.getElementById('about');
-      if (aboutSection) {
-        aboutSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  }
+  if (!scrollDown) return;
+
+  scrollDown.addEventListener('click', () => {
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
 }
 
-// EMAIL CONTACT FORM - Using Formspree
+// EMAIL CONTACT FORM - Using Formspree (15s timeout, clear errors)
 function initializeEmailForm() {
   const emailBtn = document.getElementById('emailBtn');
   const contactForm = document.getElementById('contactForm');
   const formMsg = document.getElementById('formMsg');
 
-  if (emailBtn) {
-    emailBtn.addEventListener('click', (e) => {
-      e.preventDefault();
+  if (!contactForm || !emailBtn || !formMsg) return;
 
-      const nameInput = contactForm.querySelector('input[name="name"]');
-      const emailInput = contactForm.querySelector('input[name="email"]');
-      const messageInput = contactForm.querySelector('textarea[name="message"]');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim();
-      const message = messageInput.value.trim();
+    const name = contactForm.querySelector('input[name="name"]').value.trim();
+    const email = contactForm.querySelector('input[name="email"]').value.trim();
+    const message = contactForm.querySelector('textarea[name="message"]').value.trim();
 
-      // Validate form
-      if (!name || !email || !message) {
-        formMsg.textContent = '❌ Please fill all fields!';
-        formMsg.style.color = '#d32f2f';
-        return;
-      }
+    if (!name || !email || !message) {
+      formMsg.textContent = 'Please fill out all fields.';
+      formMsg.style.color = '#d32f2f';
+      return;
+    }
 
-      // Validate email format
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        formMsg.textContent = '❌ Please enter a valid email!';
-        formMsg.style.color = '#d32f2f';
-        return;
-      }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      formMsg.textContent = 'Please enter a valid email address.';
+      formMsg.style.color = '#d32f2f';
+      return;
+    }
 
-      // Disable button
-      emailBtn.disabled = true;
-      emailBtn.style.opacity = '0.6';
+    emailBtn.disabled = true;
+    formMsg.textContent = 'Sending email...';
+    formMsg.style.color = '#1e90ff';
 
-      // Show sending message
-      formMsg.textContent = '📧 Sending email...';
-      formMsg.style.color = '#1e90ff';
+    // Using Formspree (reliable & fast). Ensure mbjqloqd forwards to buddhbhattijay2301@gmail.com in your Formspree dashboard.
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
 
-      // Create FormData
-      const formData = new FormData();
-      formData.append('name', name);
-      formData.append('email', email);
-      formData.append('message', message);
-      formData.append('_subject', `New message from ${name}`);
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('message', message);
+    formData.append('_subject', `New portfolio message from ${name}`);
+    formData.append('_replyto', email);
 
-      // Send using Formspree
-      fetch('https://formspree.io/f/mbjqloqd', {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
+    fetch('https://formspree.io/f/mbjqloqd', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json'
+      },
+      body: formData,
+      signal: controller.signal
+    })
+      .then(async (response) => {
+        clearTimeout(timeoutId);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const msg = data.errors?.map(err => err.message).join(', ') || data.error || 'Failed to send email.';
+          throw new Error(msg);
         }
-      })
-      .then(response => {
-        if (response.ok) {
-          formMsg.textContent = '✅ Email sent successfully!';
-          formMsg.style.color = '#4caf50';
-          
-          // Clear form
-          setTimeout(() => {
-            contactForm.reset();
-            formMsg.textContent = '';
-            emailBtn.disabled = false;
-            emailBtn.style.opacity = '1';
-          }, 2000);
-        } else {
-          throw new Error('Failed to send');
-        }
+
+        formMsg.textContent = 'Email sent successfully! Jay will get back to you soon.';
+        formMsg.style.color = '#16a34a';
+        contactForm.reset();
+        setTimeout(() => {
+          formMsg.textContent = '';
+          emailBtn.disabled = false;
+        }, 4000);
       })
       .catch(error => {
-        console.error('Error:', error);
-        formMsg.textContent = '❌ Failed to send email. Please try again.';
+        clearTimeout(timeoutId);
+        console.error('Contact form error:', error);
+        if (error.name === 'AbortError') {
+          formMsg.textContent = 'Request timed out. Please try again or contact via WhatsApp.';
+        } else {
+          formMsg.textContent = error.message || 'Failed to send email. Please try again or reach out via WhatsApp.';
+        }
         formMsg.style.color = '#d32f2f';
         emailBtn.disabled = false;
-        emailBtn.style.opacity = '1';
       });
-    });
-  }
+  });
 }
 
-// Theme toggle
-const themeToggle = document.getElementById('themeToggle');
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    const isDark = document.body.classList.contains('dark-mode');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    themeToggle.textContent = isDark ? '☀️' : '🌙';
-  });
+// THEME TOGGLE (SVG ICONS)
+const SUN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+const MOON_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
 
-  if (localStorage.getItem('theme') === 'dark') {
+function initializeThemeToggle() {
+  const themeToggle = document.getElementById('themeToggle');
+  if (!themeToggle) return;
+
+  const updateThemeButton = (isDark) => {
+    themeToggle.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+
+  const savedDark = localStorage.getItem('theme') === 'dark';
+  if (savedDark) {
     document.body.classList.add('dark-mode');
-    themeToggle.textContent = '☀️';
-  } else {
-    themeToggle.textContent = '🌙';
   }
+  updateThemeButton(savedDark);
+
+  themeToggle.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark-mode');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    updateThemeButton(isDark);
+  });
 }
 
 // ===== AI CHATBOT =====
-
-const aiToggle = document.getElementById('aiToggle');
-const aiChatbot = document.getElementById('aiChatbot');
-const closeChatbot = document.getElementById('closeChatbot');
-const userInput = document.getElementById('userInput');
-const sendBtn = document.getElementById('sendBtn');
-const chatMessages = document.getElementById('chatMessages');
-
-const knowledgeBase = {
-  skills: {
-    keywords: ['skill', 'what do you', 'expertise', 'good at', 'know', 'proficient', 'backend', 'technology'],
-    response: "Jay specializes in: Node.js, Express.js, MongoDB, PostgreSQL, REST APIs, JWT Authentication, Socket.io, Redis, and clean code architecture. He focuses on scalable systems and efficient databases!"
+const knowledgeBase = [
+  {
+    keywords: ['freelance', 'available', 'rate', 'contract', 'hire', 'job'],
+    response: "Yes! Jay is available for freelance work (Remote & On-site).\nHe offers:\n• Backend API Development (Node.js & Python)\n• Database Design & Optimization\n• Server Architecture & Auth\nUse the contact form or WhatsApp to discuss your project!"
   },
-  projects: {
-    keywords: ['project', 'work', 'build', 'create', 'portfolio', 'showcase', 'api', 'server', 'database'],
-    response: "Jay has built 3 main projects:\n1. RESTful API Server - Scalable API with auth (Node.js, Express, MongoDB)\n2. E-commerce Backend - Complete backend with payment gateway (Node.js, PostgreSQL, JWT)\n3. Real-time Chat Server - WebSocket server with message queuing (Node.js, Socket.io, Redis)"
+  {
+    keywords: ['python', 'py'],
+    response: "Jay works with Python alongside Node.js for backend development, scripting, and automation tasks."
   },
-  contact: {
-    keywords: ['contact', 'reach', 'email', 'call', 'phone', 'whatsapp', 'message', 'communicate', 'connect', 'hire'],
-    response: "You can reach Jay at:\n📧 Email: buddhbattijay2301@gmail.com\n📱 WhatsApp: +917069550828\n📞 Phone: +917069550828\nOr use the contact form on the website!"
+  {
+    keywords: ['skill', 'expertise', 'good at', 'know', 'proficient', 'backend', 'technology', 'stack', 'language'],
+    response: "Jay's backend skills:\n• Languages & Backend: Node.js, Python, Express.js, Socket.io\n• Databases & Caching: MongoDB, PostgreSQL, Redis\n• APIs & Tools: REST APIs, JWT Auth, Git"
   },
-  freelance: {
-    keywords: ['freelance', 'hire', 'work', 'available', 'rate', 'project', 'contract', 'job'],
-    response: "Yes! Jay is available for freelance work. He offers:\n✅ Backend API Development\n✅ Database Design & Optimization\n✅ Server Architecture\n✅ Remote & On-site work\nContact him via email or the contact form!"
+  {
+    keywords: ['project', 'build', 'create', 'portfolio', 'showcase', 'ecommerce', 'e-commerce', 'chat server'],
+    response: "Jay has built 3 core backend projects:\n1. RESTful API Server — Node.js, Express, MongoDB\n2. E-commerce Backend — Node.js, PostgreSQL, JWT Auth\n3. Real-time Chat Server — Node.js, Socket.io, Redis"
   },
-  experience: {
-    keywords: ['experience', 'background', 'history', 'worked', 'career', 'professional'],
-    response: "Jay is a passionate Backend Developer with BCA degree (65%). He specializes in building scalable server systems, efficient databases, and robust APIs."
+  {
+    keywords: ['contact', 'reach', 'email', 'call', 'phone', 'whatsapp', 'message', 'connect'],
+    response: "You can reach Jay at:\nEmail: buddhbhattijay2301@gmail.com\nWhatsApp: +91 70695 50828\nPhone: +91 70695 50828\nOr use the Contact form on this page!"
   },
-  education: {
-    keywords: ['education', 'degree', 'study', 'college', 'school', 'qualification'],
-    response: "Jay's Education:\n🎓 BCA – 65%\n🎓 12th Grade – 55%\n🎓 10th Grade – 60%"
+  {
+    keywords: ['database', 'sql', 'mongodb', 'postgresql', 'nosql', 'redis'],
+    response: "Jay works with both SQL (PostgreSQL) and NoSQL (MongoDB) databases, plus Redis for caching and message queuing."
   },
-  resume: {
-    keywords: ['resume', 'cv', 'download', 'profile'],
-    response: "You can download Jay's Resume from the navigation menu at the top right. It has all his backend development details!"
+  {
+    keywords: ['education', 'degree', 'study', 'college', 'qualification', 'bca'],
+    response: "Jay holds a Bachelor of Computer Applications (BCA — 65%) and specializes in backend development."
   },
-  about: {
+  {
+    keywords: ['experience', 'background', 'career', 'professional'],
+    response: "Jay is a Backend Developer focused on building scalable APIs, efficient databases, and server-side systems using Node.js and Python."
+  },
+  {
+    keywords: ['resume', 'cv', 'download'],
+    response: "Click the Resume button in the navigation bar to view or download Jay's latest resume."
+  },
+  {
     keywords: ['about', 'who is', 'tell me', 'introduce', 'jay'],
-    response: "Hey! I'm Jay Buddhbhatti, a Backend Developer who loves building scalable & robust systems. I focus on clean architecture, efficient databases, and secure APIs. Currently working with Node.js, Express, and various databases!"
-  },
-  database: {
-    keywords: ['database', 'sql', 'mongodb', 'postgresql', 'nosql'],
-    response: "Jay has expertise in both SQL (PostgreSQL) and NoSQL (MongoDB) databases. He specializes in database design, optimization, and schema management for scalable applications."
+    response: "Jay Buddhbhatti is a Backend Developer who builds scalable and robust server-side systems with Node.js, Python, Express.js, MongoDB, PostgreSQL, and Redis."
   }
-};
+];
 
-if (aiToggle) {
-  aiToggle.addEventListener('click', () => {
-    aiChatbot.classList.toggle('active');
-    if (aiChatbot.classList.contains('active')) {
+function initializeChatbot() {
+  const aiToggle = document.getElementById('aiToggle');
+  const aiChatbot = document.getElementById('aiChatbot');
+  const closeChatbot = document.getElementById('closeChatbot');
+  const userInput = document.getElementById('userInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const chatMessages = document.getElementById('chatMessages');
+
+  if (!aiToggle || !aiChatbot || !userInput || !sendBtn || !chatMessages) return;
+
+  const setChatOpen = (isOpen) => {
+    aiChatbot.classList.toggle('active', isOpen);
+    aiToggle.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) {
       userInput.focus();
     }
+  };
+
+  aiToggle.addEventListener('click', () => {
+    setChatOpen(!aiChatbot.classList.contains('active'));
   });
-}
 
-if (closeChatbot) {
-  closeChatbot.addEventListener('click', () => {
-    aiChatbot.classList.remove('active');
+  if (closeChatbot) {
+    closeChatbot.addEventListener('click', () => setChatOpen(false));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && aiChatbot.classList.contains('active')) {
+      setChatOpen(false);
+    }
   });
-}
 
-if (sendBtn) {
-  sendBtn.addEventListener('click', sendMessage);
-}
+  const addMessage = (text, sender) => {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message`;
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'message-content';
+    contentDiv.textContent = text;
+    messageDiv.appendChild(contentDiv);
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  };
 
-if (userInput) {
-  userInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') sendMessage();
-  });
-}
+  const getSmartResponse = (rawMessage) => {
+    const message = rawMessage.toLowerCase();
 
-document.querySelectorAll('.suggestion-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const question = btn.getAttribute('data-question');
-    userInput.value = question;
-    sendMessage();
-  });
-});
-
-function sendMessage() {
-  const message = userInput.value.trim();
-  if (!message) return;
-
-  addMessage(message, 'user');
-  userInput.value = '';
-
-  setTimeout(() => {
-    const response = getSmartResponse(message);
-    addMessage(response, 'bot');
-  }, 500);
-}
-
-function addMessage(text, sender) {
-  const messageDiv = document.createElement('div');
-  messageDiv.className = `message ${sender}-message`;
-  messageDiv.innerHTML = `<div class="message-content">${escapeHtml(text)}</div>`;
-  chatMessages.appendChild(messageDiv);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-function getSmartResponse(userMessage) {
-  const message = userMessage.toLowerCase();
-
-  for (const [category, data] of Object.entries(knowledgeBase)) {
-    for (const keyword of data.keywords) {
-      if (message.includes(keyword)) {
-        return data.response;
+    for (const entry of knowledgeBase) {
+      if (entry.keywords.some(keyword => {
+        if (keyword.length <= 2) {
+          return new RegExp(`\\b${keyword}\\b`).test(message);
+        }
+        return message.includes(keyword);
+      })) {
+        return entry.response;
       }
     }
-  }
 
-  if (message.includes('hi') || message.includes('hello') || message.includes('hey')) {
-    return "Hey! 👋 Welcome to Jay's portfolio. How can I help you today?";
-  }
+    if (/\b(hi|hello|hey)\b/.test(message)) {
+      return "Hey! Welcome to Jay's portfolio. Ask me about his Node.js & Python skills, projects, or freelance availability!";
+    }
 
-  if (message.includes('thank')) {
-    return "You're welcome! 😊 Feel free to ask me anything else!";
-  }
+    if (message.includes('thank')) {
+      return "You're welcome! Feel free to ask anything else.";
+    }
 
-  return "That's a great question! 🤔 I can help with skills, projects, contact, or freelance info. What would you like to know?";
-}
+    return "I can help with Jay's skills (including Node.js & Python), projects, freelance availability, or contact details. What would you like to know?";
+  };
 
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
+  const sendMessage = () => {
+    const message = userInput.value.trim();
+    if (!message) return;
+
+    addMessage(message, 'user');
+    userInput.value = '';
+
+    setTimeout(() => {
+      addMessage(getSmartResponse(message), 'bot');
+    }, 350);
+  };
+
+  sendBtn.addEventListener('click', sendMessage);
+
+  userInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+
+  document.querySelectorAll('.suggestion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      userInput.value = btn.getAttribute('data-question') || '';
+      sendMessage();
+    });
+  });
 }

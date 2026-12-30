@@ -3,139 +3,197 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jay's Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Jay Buddhbhatti — Backend Developer</title>
+  <meta name="description" content="Portfolio of Jay Buddhbhatti, a Backend Developer building scalable APIs, databases, and server-side systems using Node.js, Python, Express, MongoDB, and PostgreSQL." />
+  <meta name="author" content="Jay Buddhbhatti" />
+  <meta name="theme-color" content="#007bff" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Jay Buddhbhatti — Backend Developer" />
+  <meta property="og:description" content="Scalable APIs, database design, and reliable backend systems with Node.js, Python, MongoDB, and PostgreSQL." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="jay-photo.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23007bff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3EJB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
   <script defer src="script.js"></script>
 </head>
 
 <body>
-  <!-- 🌙 DARK / LIGHT MODE SWITCH -->
-  <div class="theme-toggle" id="themeToggle">🌙</div>
-
-  <!-- WHATSAPP BUTTON -->
-  <a href="https://wa.me/917069550828" target="_blank" class="float-whatsapp">💬</a>
-  <a href="tel:+917069550828" class="float-call">📞</a>
+  <!-- FLOATING ACTION BUTTONS -->
+  <div class="floating-actions" aria-label="Quick actions">
+    <button type="button" class="float-btn ai-toggle" id="aiToggle" aria-label="Open AI assistant" aria-expanded="false" aria-controls="aiChatbot" title="AI Assistant">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 8V4H8" />
+        <rect width="16" height="12" x="4" y="8" rx="2" />
+        <path d="M2 14h2" />
+        <path d="M20 14h2" />
+        <path d="M15 13v2" />
+        <path d="M9 13v2" />
+      </svg>
+    </button>
+    <a href="tel:+917069550828" class="float-btn float-call" aria-label="Call Jay" title="Call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+    </a>
+    <a href="https://wa.me/917069550828" target="_blank" rel="noopener noreferrer" class="float-btn float-whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+    </a>
+  </div>
 
   <!-- AI CHATBOT -->
-  <div class="ai-chatbot" id="aiChatbot">
+  <div class="ai-chatbot" id="aiChatbot" role="dialog" aria-label="Jay's AI Assistant">
     <div class="chatbot-header">
       <div class="chatbot-title">Jay's AI Assistant</div>
-      <button class="chatbot-close" id="closeChatbot">✕</button>
+      <button type="button" class="chatbot-close" id="closeChatbot" aria-label="Close AI assistant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
     </div>
-    <div class="chatbot-messages" id="chatMessages">
+    <div class="chatbot-messages" id="chatMessages" aria-live="polite">
       <div class="message bot-message">
-        <div class="message-content">Hi! 👋 I'm Jay's AI Assistant. Ask me about his backend skills, projects, or how to contact him!</div>
+        <div class="message-content">Hi! I'm Jay's AI Assistant. Ask me about his Node.js & Python backend skills, projects, or how to contact him!</div>
       </div>
     </div>
-    
+
     <!-- SUGGESTIONS -->
     <div class="chatbot-suggestions" id="chatSuggestions">
       <div class="suggestion-label">Try asking:</div>
       <div class="suggestion-buttons">
-        <button class="suggestion-btn" data-question="What are your backend skills?">💡 Skills</button>
-        <button class="suggestion-btn" data-question="Tell me about your projects">📁 Projects</button>
-        <button class="suggestion-btn" data-question="How to contact you?">📞 Contact</button>
-        <button class="suggestion-btn" data-question="Are you available for freelance?">💼 Freelance</button>
+        <button type="button" class="suggestion-btn" data-question="What are your backend skills?">Skills</button>
+        <button type="button" class="suggestion-btn" data-question="Tell me about your projects">Projects</button>
+        <button type="button" class="suggestion-btn" data-question="How to contact you?">Contact</button>
+        <button type="button" class="suggestion-btn" data-question="Are you available for freelance work?">Freelance</button>
       </div>
     </div>
 
     <div class="chatbot-input">
-      <input type="text" id="userInput" placeholder="Ask me anything..." />
-      <button id="sendBtn">Send</button>
+      <input type="text" id="userInput" placeholder="Ask me anything..." aria-label="Type your message" />
+      <button type="button" id="sendBtn" aria-label="Send message">Send</button>
     </div>
   </div>
-
-  <!-- AI CHATBOT TOGGLE BUTTON -->
-  <button class="ai-toggle" id="aiToggle">🤖 AI</button>
 
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="navbar-container">
-      <div class="brand">
+      <a href="#top" class="brand">
         <div class="logo">JB</div>
         <div class="brand-text">
           <div class="brand-name">Jay Buddhbhatti</div>
           <div class="brand-title">Backend Developer</div>
         </div>
-      </div>
+      </a>
 
-      <button class="hamburger" id="hamb">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="nav-menu" id="menu">
+      <nav class="nav-menu" id="menu" aria-label="Primary">
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
           <li>
-            <a class="resume-btn" href="https://docs.google.com/document/d/1Q2WbGYIx9sMJ0kxE9gsHDSlymkFjIocY/export?format=pdf" download>⬇ Resume</a>
+            <a class="resume-btn" href="https://docs.google.com/document/d/1Q2WbGYIx9sMJ0kxE9gsHDSlymkFjIocY/export?format=pdf" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              Resume
+            </a>
           </li>
         </ul>
       </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle theme"></button>
+        <button type="button" class="hamburger" id="hamb" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="container">
+  <main class="container" id="top">
     <!-- HERO -->
     <section class="hero fade-up">
       <div class="intro">
-        <h1 class="fade-up">Hi — I'm Jay. I build scalable & robust backend systems.</h1>
-        <p class="muted fade-up">
-          I specialize in API development, database design, server architecture & secure code.
+        <h1>Hi — I'm Jay. I build scalable &amp; robust backend systems.</h1>
+        <p class="muted">
+          I specialize in API development, database design, and server-side architecture using Node.js and Python.
         </p>
 
-        <div class="cta fade-up">
+        <div class="cta">
           <a href="#projects" class="btn btn-primary">See my work</a>
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
 
-        <div class="card fade-up" style="margin-top:22px">
-          <div style="font-size:13px;color:var(--muted)">Current focus</div>
-          <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
-            <div class="tag">Node.js</div>
-            <div class="tag">Express</div>
-            <div class="tag">Databases</div>
-            <div class="tag">REST APIs</div>
+        <div class="card hero-focus-card">
+          <div class="hero-focus-label">Current focus</div>
+          <div class="hero-focus-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Python</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Databases</span>
           </div>
         </div>
       </div>
 
-      <aside class="card fade-up" style="text-align:center">
-        <img src="my photo.jpg" style="width:100%;border-radius:10px;margin-bottom:12px" alt="Jay's photo"/>
-        <div style="font-weight:700">Available for freelance</div>
-        <div class="muted" style="font-size:13px">Remote & On-site</div>
+      <aside class="card profile-card">
+        <img src="jay-photo.jpg" width="800" height="881" decoding="async" class="profile-photo" alt="Jay Buddhbhatti portrait" />
+        <div class="availability-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          Available for freelance
+        </div>
+        <div class="muted profile-location">Remote &amp; On-site</div>
       </aside>
     </section>
 
     <!-- SCROLL DOWN BUTTON -->
-    <div class="scroll-down" id="scrollDown">
+    <button type="button" class="scroll-down" id="scrollDown" aria-label="Scroll to About section">
       <span>Scroll down</span>
-      <div class="scroll-arrow">↓</div>
-    </div>
+      <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
+      </svg>
+    </button>
 
     <!-- ABOUT -->
     <section id="about" class="fade-up">
       <div class="card">
         <h3>About Me</h3>
         <p class="muted">
-          Passionate backend developer with focus on clean architecture, scalable systems & efficient databases.
+          Passionate backend developer focused on clean architecture, reliable APIs, and efficient databases with Node.js and Python.
         </p>
 
         <div class="grid-2">
           <div>
-            <h4>Experience</h4>
-            <p class="muted">Backend Development</p>
+            <h4>What I Build</h4>
+            <ul class="feature-list muted">
+              <li>RESTful APIs &amp; secure JWT authentication</li>
+              <li>Relational &amp; NoSQL database design</li>
+              <li>Real-time WebSocket &amp; queued messaging services</li>
+              <li>Python backend logic &amp; automation scripts</li>
+            </ul>
           </div>
 
           <div>
-            <h4>Education</h4>
-            <p class="muted">BCA – 65%</p>
-            <p class="muted">12th – 55%</p>
-            <p class="muted">10th – 60%</p>
+            <h4>Education &amp; Experience</h4>
+            <p class="muted"><strong>Bachelor of Computer Applications (BCA)</strong> — 65%</p>
+            <p class="muted">Focused on Backend Development — building APIs, database schemas, and scalable server-side systems.</p>
           </div>
         </div>
       </div>
@@ -145,34 +203,61 @@
     <section id="projects" class="fade-up">
       <h3>Projects</h3>
 
-      <div class="projects-grid fade-up">
+      <div class="projects-grid">
         <article class="proj card">
-          <h4>RESTful API Server</h4>
-          <p class="muted">Scalable API with authentication & database integration.</p>
-          <div class="tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">Express</span>
-            <span class="tag">MongoDB</span>
+          <div>
+            <h4>RESTful API Server</h4>
+            <p class="muted">Scalable API with structured routes, validation, authentication, and MongoDB integration.</p>
+            <ul class="feature-list muted">
+              <li>CRUD endpoints with request validation</li>
+              <li>Protected routes &amp; centralized error handling</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">MongoDB</span>
+            </div>
+            <a href="#contact" class="proj-link">Ask for details →</a>
           </div>
         </article>
 
         <article class="proj card">
-          <h4>E-commerce Backend</h4>
-          <p class="muted">Complete backend with payment gateway & order management.</p>
-          <div class="tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">JWT Auth</span>
+          <div>
+            <h4>E-commerce Backend</h4>
+            <p class="muted">Complete backend system handling products, users, payment gateway flow, and order management.</p>
+            <ul class="feature-list muted">
+              <li>JWT authentication &amp; role-based access</li>
+              <li>Normalized PostgreSQL schema for orders</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">JWT Auth</span>
+            </div>
+            <a href="#contact" class="proj-link">Ask for details →</a>
           </div>
         </article>
 
         <article class="proj card">
-          <h4>Real-time Chat Server</h4>
-          <p class="muted">WebSocket server with message queuing & database.</p>
-          <div class="tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">Socket.io</span>
-            <span class="tag">Redis</span>
+          <div>
+            <h4>Real-time Chat Server</h4>
+            <p class="muted">Low-latency WebSocket server with message queuing, caching, and persistent storage.</p>
+            <ul class="feature-list muted">
+              <li>Real-time rooms &amp; instant delivery</li>
+              <li>Redis-backed queuing for scalability</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Socket.io</span>
+              <span class="tag">Redis</span>
+            </div>
+            <a href="#contact" class="proj-link">Ask for details →</a>
           </div>
         </article>
       </div>
@@ -181,34 +266,75 @@
     <!-- SKILLS -->
     <section id="skills" class="fade-up">
       <h3>Skills</h3>
-      <div class="skills">
-        <div class="skill">Node.js</div>
-        <div class="skill">Express.js</div>
-        <div class="skill">MongoDB</div>
-        <div class="skill">PostgreSQL</div>
-        <div class="skill">REST APIs</div>
-        <div class="skill">Authentication</div>
-        <div class="skill">Git</div>
+      <div class="skills-categories">
+        <div class="card skill-group">
+          <h4>Languages &amp; Backend</h4>
+          <div class="skill-pills">
+            <span class="skill">Node.js</span>
+            <span class="skill">Python</span>
+            <span class="skill">Express.js</span>
+            <span class="skill">Socket.io</span>
+          </div>
+        </div>
+
+        <div class="card skill-group">
+          <h4>Databases &amp; Caching</h4>
+          <div class="skill-pills">
+            <span class="skill">MongoDB</span>
+            <span class="skill">PostgreSQL</span>
+            <span class="skill">Redis</span>
+          </div>
+        </div>
+
+        <div class="card skill-group">
+          <h4>APIs, Security &amp; Tools</h4>
+          <div class="skill-pills">
+            <span class="skill">REST APIs</span>
+            <span class="skill">JWT Auth</span>
+            <span class="skill">Git</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="fade-up">
       <h3>Contact</h3>
-      <div class="card">
+      <div class="card contact-card">
         <form id="contactForm">
-          <input name="name" placeholder="Your Name" required />
-          <input name="email" type="email" placeholder="Your Email" required />
-          <textarea name="message" placeholder="Message" required></textarea>
-          <button type="button" class="btn btn-primary" id="emailBtn" style="width: 100%; background: linear-gradient(135deg, #1e90ff 0%, #1873cc 100%); color: white; border: none;">📧 Send Email</button>
-          <div id="formMsg" class="muted"></div>
+          <div class="form-field">
+            <label for="contactName">Name</label>
+            <input id="contactName" name="name" placeholder="Your Name" required />
+          </div>
+          <div class="form-field">
+            <label for="contactEmail">Email</label>
+            <input id="contactEmail" name="email" type="email" placeholder="Your Email" required />
+          </div>
+          <div class="form-field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" placeholder="Tell me about your project or role..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="emailBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            Send Email
+          </button>
+          <div id="formMsg" class="muted" aria-live="polite"></div>
         </form>
+
+        <div class="contact-direct">
+          <a href="mailto:buddhbhattijay2301@gmail.com">buddhbhattijay2301@gmail.com</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://wa.me/917069550828" target="_blank" rel="noopener noreferrer">WhatsApp: +91 70695 50828</a>
+        </div>
       </div>
     </section>
 
     <footer class="fade-up">
-      © <span id="year"></span> Jay Buddhbhatti • Made with ❤️
+      © <span id="year"></span> Jay Buddhbhatti • Backend Developer
     </footer>
-  </div>
+  </main>
 </body>
 </html>
