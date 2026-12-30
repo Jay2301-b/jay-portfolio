@@ -366,6 +366,44 @@ section[id] {
   background: var(--card-bg);
 }
 
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.social-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.social-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+body.dark-mode .social-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .hero-focus-card {
   margin-top: 22px;
 }
@@ -672,6 +710,27 @@ footer {
   font-size: 14px;
   border-top: 1px solid var(--border);
   margin-top: 48px;
+}
+
+.footer-links {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.footer-links a {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+body.dark-mode .footer-links a {
+  color: var(--accent);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
 }
 
 /* ----------------------------------------- */

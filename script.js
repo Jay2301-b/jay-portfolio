@@ -203,8 +203,12 @@ const knowledgeBase = [
     response: "Jay has built 3 core backend projects:\n1. RESTful API Server — Node.js, Express, MongoDB\n2. E-commerce Backend — Node.js, PostgreSQL, JWT Auth\n3. Real-time Chat Server — Node.js, Socket.io, Redis"
   },
   {
+    keywords: ['linkedin', 'github', 'social', 'profile'],
+    response: "Connect with Jay online:\nLinkedIn: https://www.linkedin.com/in/buddhbhatti-jay-096431266/\nGitHub: https://github.com/Jay2301-b"
+  },
+  {
     keywords: ['contact', 'reach', 'email', 'call', 'phone', 'whatsapp', 'message', 'connect'],
-    response: "You can reach Jay at:\nEmail: buddhbhattijay2301@gmail.com\nWhatsApp: +91 70695 50828\nPhone: +91 70695 50828\nOr use the Contact form on this page!"
+    response: "You can reach Jay at:\nEmail: buddhbhattijay2301@gmail.com\nWhatsApp: +91 70695 50828\nLinkedIn: https://www.linkedin.com/in/buddhbhatti-jay-096431266/\nGitHub: https://github.com/Jay2301-b\nOr use the Contact form on this page!"
   },
   {
     keywords: ['database', 'sql', 'mongodb', 'postgresql', 'nosql', 'redis'],

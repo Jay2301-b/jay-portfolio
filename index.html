@@ -12,7 +12,8 @@
   <meta property="og:title" content="Jay Buddhbhatti — Backend Developer" />
   <meta property="og:description" content="Scalable APIs, database design, and reliable backend systems with Node.js, Python, MongoDB, and PostgreSQL." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="jay-photo.jpg" />
+  <meta property="og:url" content="https://jay-portfolio-swart.vercel.app/" />
+  <meta property="og:image" content="https://jay-portfolio-swart.vercel.app/jay-photo.jpg" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23007bff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3EJB%3C/text%3E%3C/svg%3E" />
@@ -24,6 +25,12 @@
 
   <link rel="stylesheet" href="style.css" />
   <script defer src="script.js"></script>
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body>
@@ -138,6 +145,21 @@
         <div class="cta">
           <a href="#projects" class="btn btn-primary">See my work</a>
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+
+        <div class="social-links" aria-label="Social profiles">
+          <a href="https://www.linkedin.com/in/buddhbhatti-jay-096431266/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/Jay2301-b" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub profile">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+            </svg>
+            GitHub
+          </a>
         </div>
 
         <div class="card hero-focus-card">
@@ -329,12 +351,21 @@
           <a href="mailto:buddhbhattijay2301@gmail.com">buddhbhattijay2301@gmail.com</a>
           <span aria-hidden="true">•</span>
           <a href="https://wa.me/917069550828" target="_blank" rel="noopener noreferrer">WhatsApp: +91 70695 50828</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://www.linkedin.com/in/buddhbhatti-jay-096431266/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://github.com/Jay2301-b" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </section>
 
     <footer class="fade-up">
-      © <span id="year"></span> Jay Buddhbhatti • Backend Developer
+      <div>© <span id="year"></span> Jay Buddhbhatti • Backend Developer</div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/buddhbhatti-jay-096431266/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span aria-hidden="true">•</span>
+        <a href="https://github.com/Jay2301-b" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </footer>
   </main>
 </body>
